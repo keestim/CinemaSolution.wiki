@@ -288,22 +288,8 @@ Request booking for sessionthat doesn’t exist url: | bookTicket.xhtml?showing_
 | Order no tickets | Enter 0 tickets for order | Validation error displayed | YES |
 | Order 5 tickets | Enter 5 ticket for order | No error display | YES |
 | Order 1000 tickets | Enter 1000 tickets for order | No validation error initially displayed, however on next page submit button disappears and “NO TICKETS LEFT!” message appears | YES |
-Order “A” ticket Enter “A” for number of tickets Booking fails, due to in-
-put not being a num-
-ber YES
-Select no option for how to pay Select neither of the “pay online”
-or “pay in person” radio buttons Validation error display YES
-seatAvaliableMethod, input
-session id that doesn’t exist seatAvaliableMethod, input ses-
-sion id that doesn’t exist 0 returned YES
-Go through order process, and
-enter a number of tickets and
-session, for a given user of a
-database entry that already
-exists. Enter a number of tickets and ses-
-sion, for a given user of a data-
-base entry that already exists. Booking Failed YES
-Go through order process, and
-enter details into form to cre-
-ate a unique booking entry enter details into form to create a
-unique booking entry Booking Success YES
+| Order “A” ticket | Enter “A” for number of tickets Booking fails, due to input not being a number | YES |
+| Select no option for how to pay Select neither of the “pay online” or “pay in person” radio buttons | Validation error display | YES |
+| seatAvaliableMethod, input session id that doesn’t exist | seatAvaliableMethod, input session id that doesn’t exist | 0 returned | YES |
+| Go through order process, and enter a number of tickets and session, for a given user of a database entry that already exists. Enter a number of tickets and session, for a given user of a database entry that already exists. | Booking Failed | YES |
+| Go through order process, and enter details into form to create a unique booking entry | enter details into form to create a unique booking entry | Booking Success | YES |
