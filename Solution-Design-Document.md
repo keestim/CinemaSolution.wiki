@@ -131,14 +131,8 @@ ious forms on solution web pages and submit the forms, allow methods on the serv
 that will with update or create database entries that represent the showing data entered.
 On the forms the movie converted class is used, given that the movie dtos are used as in-
 puts.
-F15
-The deletion process occurs through a web page, with the user account to be deleted be-
-ing defined through a get variable in the url.
-When the deletion action is called, a method will run on the business server that calls the
-deletion action on the movies table, through the database entity manager, for the movie
-with the given input id.
-Only users with roles of Admin or Employee can access these functions and the pages that
-they are called from.
+| F15 | The deletion process occurs through a web page, with the user account to be deleted being defined through a get variable in the url. When the deletion action is called, a method will run on the business server that calls the deletion action on the movies table, through the database entity manager, for the movie
+with the given input id. Only users with roles of Admin or Employee can access these functions and the pages that they are called from. |
 F16
 The deletion process occurs through a web page, with the user account to be deleted be-
 ing defined through a get variable in the url.
