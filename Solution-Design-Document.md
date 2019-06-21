@@ -180,13 +180,21 @@ It is necessary for forms, that use a list of dto as values in a drop down selec
 Example from solution:
 
 `<h:selectOneMenu id="ticket"`
+
 `value="#{bookingManagedBean.ticket_type}"`
+
 `validator="#{bookingManagedBean.getCurrentPrice}"`
+
 `converter="TicketTypeConverter">`
+
 `<f:selectItems value="#{displayDataManagedBean.getTicketTypes()}" var="t"`
+
 `itemValue="#{t}" itemLabel="#{t.typeName}"/>`
+
 `<f:attribute name="num_tickets" value="#{bookingManagedBean.num_tickets}"/>`
+
 `<f:ajax render="@this price"/>`
+
 `</h:selectOneMenu>`
 
 In the example, all of the solution ticket type are returned from the database, then the use can choose an option from
