@@ -102,5 +102,4 @@ functionalities as suggested in the Functionalities section above.
 
 | Functionality | Related Technology discussed in this subject |
 | ------------- | -------------------------------------------- |
-| F1 | User accounts will utilize the JDBC Realm to store log in details and a SQL database table
-will store personal information i.e. contact details about customers. |
+| F1 | User accounts will utilize the JDBC Realm to store log in details and a SQL database table will store personal information i.e. contact details about customers. |
