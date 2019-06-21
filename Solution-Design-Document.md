@@ -96,3 +96,8 @@ F34. Employees can edit bookings
 F35. Employees can delete bookings
  
 **1.2 Functionality and Technology Matrix**
+
+The following table shows the relevant technologies discussed in this subject that could be used to implement the
+functionalities as suggested in the Functionalities section above.
+
+|Functionality|Related Technology discussed in this subject|
