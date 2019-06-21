@@ -158,4 +158,4 @@ The web tier, sends data for the solution to users and allows them to interface 
 The web server calls method on the web server to display various data and perform certain actions.
 
 _Basic Diagram of Structure:_
-![](https://imgur.com/a/hPNjSN6)
+![](https://i.imgur.com/r1uK4gB.png)
