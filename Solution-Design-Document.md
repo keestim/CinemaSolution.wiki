@@ -1,6 +1,7 @@
 **Introduction**
 The software solution I am looking to develop is a movie ticket booking site for a movie cinema, helping the business
 to expand, to allow for online bookings.
+
 **Business Scenario**
 A local cinema wants to add the option for customers to purchase tickets online, due to customers suggesting it is eas-
 ier than using their current booking methods.
