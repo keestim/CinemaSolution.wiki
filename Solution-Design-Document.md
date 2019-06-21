@@ -298,7 +298,7 @@ forms), meaning that the testing required for the actually business tier was les
 Here is an example of the testing that I conducted on the booking process:
 
 | Test | Input Data | Result | Expected |
-| ---- | ---------- | ------ | -------- |
+| ---- | ---------- | ------------------------ | -------- |
 Request booking for sessionthat doesn’t exist url: | bookTicket.xhtml?showing_id=10000 | Blank page displayed | YES |
 | Access page while not logged in | (not logged in) | Logging screen called, page data not displayed | YES |
 | Order no tickets | Enter 0 tickets for order | Validation error displayed | YES |
