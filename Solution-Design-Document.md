@@ -300,14 +300,13 @@ Here is an example of testing for the add user form
 
 | Test | Input Data | Result | Expected |
 | ---- | ---------- | ------ | -------- |
-| Input all blank values | All blank value Validation errors for all fields| YES |
+| Input all blank values | All blank values | Validation errors for all fields| YES |
 | Password and confirm password values don't match | Password and confirm password value don't match | Validation error, input must match | YES | 
-| input words into email field Input words into email field | Form doesn’t submit, validation error, email must be
-in correct format | YES |
+| input words into email field | Input words into email field | Form doesn’t submit, validation error, email must be in correct format | YES |
 | Input words into phone number field | Input words into phone number field | Form doesn’t submit, phone number must be incorrect format | YES |
 | Input phone number that is too short into phone number field | Input phone number that is too short into phone number field | Form doesn’t submit, phone number must be incorrect format | YES |
-| Input phone number that is too long into phone number field | Input phone number that is too long into phone number field Form doesn’t submit, phone number must be incorrect format | YES |
-| Input email address that already exist in solution | Input email address that already exist in solution User creation failed | YES | 
-| Input unique email and correct field data into form Input unique email and correct field data into form | Form submits, user successfully created | YES |
+| Input phone number that is too long into phone number field | Input phone number that is too long into phone number field | Form doesn’t submit, phone number must be incorrect format | YES |
+| Input email address that already exist in solution | Input email address that already exist in solution | User creation failed | YES | 
+| Input unique email and correct field data into form | Input unique email and correct field data into form | Form submits, user successfully created | YES |
 
 Testing like the testing listed above occur across the whole solution.
