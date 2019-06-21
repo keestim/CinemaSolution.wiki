@@ -100,4 +100,7 @@ F35. Employees can delete bookings
 The following table shows the relevant technologies discussed in this subject that could be used to implement the
 functionalities as suggested in the Functionalities section above.
 
-|Functionality|Related Technology discussed in this subject|
+| Functionality | Related Technology discussed in this subject |
+| ------------- | -------------------------------------------- |
+| F1 | User accounts will utilize the JDBC Realm to store log in details and a SQL database table
+will store personal information i.e. contact details about customers. |
