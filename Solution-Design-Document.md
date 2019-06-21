@@ -159,3 +159,151 @@ The web server calls method on the web server to display various data and perfor
 
 _Basic Diagram of Structure:_
 ![](https://i.imgur.com/r1uK4gB.png)
+
+2. What are the software components in each tier? What are the roles and responsibilities of each of these compo-
+nents in each tier?
+![](https://i.imgur.com/elq0zlt.png)
+
+**Web Browser:**
+
+Displays web pages from server
+
+**Web Pages:**
+
+Displays content to users and allow users to call various actions.
+
+**Converter Classes**:
+
+All objects (in this case DTOs that represent various entity objects) to be found by id or have their id displayed.
+It is necessary for forms, that use a list of dto as values in a drop down select input (for example)
+
+Example from solution:
+
+`<h:selectOneMenu id="ticket"`
+`value="#{bookingManagedBean.ticket_type}"`
+`validator="#{bookingManagedBean.getCurrentPrice}"`
+`converter="TicketTypeConverter">`
+`<f:selectItems value="#{displayDataManagedBean.getTicketTypes()}" var="t"`
+`itemValue="#{t}" itemLabel="#{t.typeName}"/>`
+`<f:attribute name="num_tickets" value="#{bookingManagedBean.num_tickets}"/>`
+`<f:ajax render="@this price"/>`
+`</h:selectOneMenu>`
+
+In the example, all of the solution ticket type are returned from the database, then the use can choose an option from
+the list, with each of the options actually being Ticket Type DTOs.
+
+**Login Actions**
+
+Allows for basic user actions, such as logging out, and providing a user appropriate main menu (based on the role of
+the currently logged in user).
+
+**Mail Actions**
+
+Allows emails to be sent to a given user address, triggered by actions with the solution. This is helpful for alert users to various actions that have be performed by their account.
+
+**MailAuthenticator**
+A class used for authenticating the user name and password for the email server, that the mail actions utilizes.
+
+**DTO**
+
+Are data transfer object that contain data from the database entity classes, each of which represent different data-
+base entries. All of the database tables that are utilized by the solution have their own DTO to represent them.
+
+**Entity Classes**
+
+Classes which represent database table entries, various private fields for each of the fields that are present in the database. All of the tables that are used in the solution are represented by their own entity class, which was directly created from the solution database schema.
+
+**Solution Façade**
+
+A Stateless EJB that interacts directly with the solution data store, and it direct responsible for all of the solution database actions.
+The EJB contains a number of queries that will be called by the solution, that will refine the data returned by the solution based on the parameters defined the query.
+
+**SoltuionManagedBean:**
+
+Allows access to the core business functions, abstracting the details of how these functions occur, by operating in
+front of the SolutionFacade bean. If a given function on the SolutionFacade bean needs to be called, it must be called
+from the SolutionManagedBean.
+
+**BookingBean:**
+
+The bookingbean class is a stateful EJB, which holds all a customer’s current orders. This allows for better reliability in the solution, reducing the risk that a given order will be lost whilst a user is moving between the various booking screens.
+
+**SolutionmanagedBeanRemote:**
+
+The interface allows access to the methods within the EJB to clients outside of the business server, meaning that the
+web server (or potentially other tiers that implements the interface) can access the EJB.
+
+**SolutionFacadeLocal:**
+
+The interface allows access to the methods within the EJB for all clients within the business server, meaning that access is restricted to the business server and cannot be accessed remotely.
+
+**BookingBeanRemote:**
+
+Provides access to the EJB for clients that are not within the Business Server.
+
+**DBServer**
+
+The JavaDB server that holds of the solution data. The database is sent various queries to retrieve various data or perform various actions on the data stored on the database.
+
+
+***
+
+An explanation of why you made such design choice. Why it is a good one? Or, an explanation that this is not a
+good design but to implement a better one needs mastering more advanced Enterprise Development program-
+ming techniques ...
+
+The design choice is likely fine for the solution, given that it allows the various tiers of the solution to be clearly separated and the design allows for an appropriate amount of abstraction between components.
+The only major issue with the solution design is the use of a stateful bean to keep track of a given user’s booking
+throughout the booking process.
+
+Stateful bean are not appropriate due to how resource intensive they are, which a much better option being a
+fast database, that could store transaction data.
+
+This would mean these bookings that are currently being made could be persistently stored, which is a dramatic
+improvement over Stateful beans, which are no persistent data stores.
+
+Example of architecture with Database instead of stateful bean:
+![](https://i.imgur.com/4I4y1mF.png)
+
+Of course methods for the solution would have added and existing methods would have to be modified, but the
+general solution structure likely wouldn’t have to be modified too dramatically.
+
+However, managing an implementing this database would likely require significant reworking of the solution, and
+given that the stateful EJB is able to perform well enough, the solution is likely fine in its current state.
+
+**4. Software Testing Results**
+
+Comprehensive testing was conducted for the whole solution, with special consideration being taken to ensure that all
+of the solution forms had appropriate validation and were able to cope with bad/incorrect user input.
+
+The functioning of the system is largely dependent on the database receiving good data (which comes from the input
+forms), meaning that the testing required for the actually business tier was less involved. However, comprehensive testing still needed to occur, checking that database entries with the same ID didn’t already exist, if an entry was to be added, or if an update action were to occur, that an entry with the given ID, DID exist.
+
+Here is an example of the testing that I conducted on the booking process:
+
+| Test | Input Data | Result | Expected |
+| ---- | ---------- | ------ | -------- |
+Request booking for sessionthat doesn’t exist url: | bookTicket.xhtml?showing_id=10000 | Blank page displayed | YES |
+| Access page while not logged in | (not logged in) | Logging screen called, page data not displayed | YES |
+| Order no tickets | Enter 0 tickets for order | Validation error displayed | YES |
+| Order 5 tickets | Enter 5 ticket for order | No error display | YES |
+| Order 1000 tickets | Enter 1000 tickets for order | No validation error initially displayed, however on next page submit button disappears and “NO TICKETS LEFT!” message appears | YES |
+Order “A” ticket Enter “A” for number of tickets Booking fails, due to in-
+put not being a num-
+ber YES
+Select no option for how to pay Select neither of the “pay online”
+or “pay in person” radio buttons Validation error display YES
+seatAvaliableMethod, input
+session id that doesn’t exist seatAvaliableMethod, input ses-
+sion id that doesn’t exist 0 returned YES
+Go through order process, and
+enter a number of tickets and
+session, for a given user of a
+database entry that already
+exists. Enter a number of tickets and ses-
+sion, for a given user of a data-
+base entry that already exists. Booking Failed YES
+Go through order process, and
+enter details into form to cre-
+ate a unique booking entry enter details into form to create a
+unique booking entry Booking Success YES
