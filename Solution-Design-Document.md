@@ -279,6 +279,14 @@ general solution structure likely wouldn’t have to be modified too dramaticall
 However, managing an implementing this database would likely require significant reworking of the solution, and
 given that the stateful EJB is able to perform well enough, the solution is likely fine in its current state.
 
+**3. Sample Coding**
+![](https://i.imgur.com/B11qpuf.png)
+![](https://i.imgur.com/ZWtu2y1.png)
+![](https://i.imgur.com/PGouLtI.png)
+![](https://i.imgur.com/eizVCWq.png)
+![](https://i.imgur.com/dj0ipNl.png)
+![](https://i.imgur.com/IRDS2sj.png)
+
 **4. Software Testing Results**
 
 Comprehensive testing was conducted for the whole solution, with special consideration being taken to ensure that all
