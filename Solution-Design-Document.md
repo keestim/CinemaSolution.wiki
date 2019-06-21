@@ -134,5 +134,28 @@ functionalities as suggested in the Functionalities section above.
 | F30 | All data regarding a given reserved booking is stored in the solution database. Users will fill out various forms on solution web pages and submit the forms, allow methods on the server, that will with update or create database entries that represent the reserved booking data entered. |
 | F31 | The deletion process occurs through a web page, with the reserved ticket to be deleted being defined through a get variable in the url. When the deletion action is called, a method will run on the business server that calls the deletion action on the cinemas table, for the reserved ticket with the given input id.
 | F32 | Information for all of the solution reserved ticket is stored on the solution’s JavaDB database, for a simple select all query is sent to the server for the user table and all of reserved tickets are returned, to a web page.
-| F33 | Information regarding a given user booking will be taken from the various JavaDB tables, using entity classes and stateless javabean to execute the various database functions. These data will be sent from the method to a web page, where the user can view the information. Employees will be able to view all of the solution bookings, or individual user bookings on a separate page, with the specified booking that is to be access being defined by a get
-variable in a page url. |
+| F33 | Information regarding a given user booking will be taken from the various JavaDB tables, using entity classes and stateless javabean to execute the various database functions. These data will be sent from the method to a web page, where the user can view the information. Employees will be able to view all of the solution bookings, or individual user bookings on a separate page, with the specified booking that is to be access being defined by a get variable in a page url. |
+| F34 | All data regarding a given booking is stored in the solution database. Users will fill out various forms on solution web pages and submit the forms, allow methods on the server, that will with update or create database entries that represent the booking data entered.
+| F35 | The deletion process occurs through a web page, with the cinema to be deleted being de-
+fined through a get variable in the url. User of the employee of admin type (specified in the database) can perform this aciton. When the deletion action is called, a method will run on the business server that calls the deletion action on the cinemas table, for the cinema with the given input id. |
+
+
+**2. Software Design**
+1. An overall architecture of your software (e.g. is it a 3-tier system or 4-tier system) – What are they? What are
+their responsibilities?
+
+The system that was developed was a 3 tier system, with these tier being:
+
+- Web Tier
+- Business Tier
+- Data Store Tier
+
+The Data Store Tier stores all of the data for every aspect of the solution, with a number of related tables.
+The Business tier main performs operations with the data base, running query on the database for CRUD (create, read,
+update, delete) operations.
+
+The business tier is made up of 3 enterprise java bean, which allow user to communicate with the database.
+The web tier, sends data for the solution to users and allows them to interface with the solution.
+The web server calls method on the web server to display various data and perform certain actions.
+
+_Basic Diagram of Structure:_
