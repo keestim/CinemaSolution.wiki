@@ -288,8 +288,26 @@ Request booking for sessionthat doesn’t exist url: | bookTicket.xhtml?showing_
 | Order no tickets | Enter 0 tickets for order | Validation error displayed | YES |
 | Order 5 tickets | Enter 5 ticket for order | No error display | YES |
 | Order 1000 tickets | Enter 1000 tickets for order | No validation error initially displayed, however on next page submit button disappears and “NO TICKETS LEFT!” message appears | YES |
-| Order “A” ticket | Enter “A” for number of tickets Booking fails, due to input not being a number | YES |
+| Order “A” ticket | Enter “A” for number of tickets | Booking fails, due to input not being a number | YES |
 | Select no option for how to pay | Select neither of the “pay online” or “pay in person” radio buttons | Validation error display | YES |
 | seatAvaliableMethod, input session id that doesn’t exist | seatAvaliableMethod, input session id that doesn’t exist | 0 returned | YES |
 | Go through order process, and enter a number of tickets and session, for a given user of a database entry that already exists. | Enter a number of tickets and session, for a given user of a database entry that already exists. | Booking Failed | YES |
 | Go through order process, and enter details into form to create a unique booking entry | enter details into form to create a unique booking entry | Booking Success | YES |
+
+***
+
+Here is an example of testing for the add user form
+
+| Test | Input Data | Result | Expected |
+| ---- | ---------- | ------ | -------- |
+| Input all blank values | All blank value Validation errors for all fields| YES |
+| Password and confirm password values don't match | Password and confirm password value don't match | Validation error, input must match | YES | 
+| input words into email field Input words into email field | Form doesn’t submit, validation error, email must be
+in correct format | YES |
+| Input words into phone number field | Input words into phone number field | Form doesn’t submit, phone number must be incorrect format | YES |
+| Input phone number that is too short into phone number field | Input phone number that is too short into phone number field | Form doesn’t submit, phone number must be incorrect format | YES |
+| Input phone number that is too long into phone number field | Input phone number that is too long into phone number field Form doesn’t submit, phone number must be incorrect format | YES |
+| Input email address that already exist in solution | Input email address that already exist in solution User creation failed | YES | 
+| Input unique email and correct field data into form Input unique email and correct field data into form | Form submits, user successfully created | YES |
+
+Testing like the testing listed above occur across the whole solution.
