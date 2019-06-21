@@ -103,13 +103,42 @@ functionalities as suggested in the Functionalities section above.
 | Functionality | Related Technology discussed in this subject |
 | ------------- | -------------------------------------------- |
 | F1 | User accounts will utilize the JDBC Realm to store log in details and a SQL database table will store personal information i.e. contact details about customers. |
-| F2 | User creation will occur through a web page. The page contains a number of custom validation, for fields such as email and phone. When a user account is created, it is added to the file realm and any contact information is stored in a JavaDB Database table, all user login details will stored in the file realm in encrypted form. All of the fields will be validated using a number of different validation
-methods. |
+| F2 | User creation will occur through a web page. The page contains a number of custom validation, for fields such as email and phone. When a user account is created, it is added to the file realm and any contact information is stored in a JavaDB Database table, all user login details will stored in the file realm in encrypted form. All of the fields will be validated using a number of different validation methods. |
 | F3  | Information for all of the solution users is stored on the solution’s JavaDB database, for a simple select all query is sent to the server for the user table and all of user are returned, to a web page. |
 | F4 | Ajax will be used to submit a string to the server (from a form on the page), and the data from the input string be placed in a sql query, that will refine the database entries returned to the page. |
-| F5 | All user information is stored on the JDBC database, so any modification of user attributes
-will occur through a web page form, with all the existing data being sent to the form, and
-all modified database being sent back to the database, through the entity manager.
+| F5 | All user information is stored on the JDBC database, so any modification of user attributes will occur through a web page form, with all the existing data being sent to the form, and all modified database being sent back to the database, through the entity manager.
 There is a get variable in the url that will defines the user id of the user that is to be modified. |
-| F6 | The deletion process occurs through a web page, with the user account to be deleted being defined through a get variable in the url. When the deletion action is called, a method will run on the business server that calls the deletion action on the user table, through the database entity manager, for the user with
-the given input id. |
+| F6 | The deletion process occurs through a web page, with the user account to be deleted being defined through a get variable in the url. When the deletion action is called, a method will run on the business server that calls the deletion action on the user table, through the database entity manager, for the user with the given input id. |
+| F7 | All ticket type information is stored on the JDBC database, so any modification of user attributes will occur through a web page form, with all the existing data being sent to the form, and all modified database being sent back to the database, through the entity manager. There is a get variable in the url that will defines the ticket type id of the ticket type that is to be modified. |
+| F8 | Information for all of the various ticket type is stored on the solution’s JavaDB database, for a simple select all query is sent to the server for the ticket type table and all of ticket type are returned, to a web page. |
+| F9 | The deletion process occurs through a web page, with the ticket type account to be delete being defined through a get variable in the url. When the deletion action is called, a method will run on the server that call the deletion action on the ticket type table, for the ticket type with the given input id. |
+
+F10 All data regarding the cinema is stored in the solution database. Users will fill out various
+forms on solution web pages and submit the forms, allow methods on the server, that will
+with update or create database entries.
+F11 Information for all of the various user is stored on the solution’s JavaDB database, for a
+simple select all query is sent to the server for the user table and all of user are returned,
+to a web page.
+F12 The deletion process occurs through a web page, with the cinema to be deleted being de-
+fined through a get variable in the url.
+When the deletion action is called, a method will run on the business server that calls the
+deletion action on the cinemas table, for the cinema with the given input id.
+F13 All data regarding a movie is stored in the solution database. Users will fill out various
+forms on solution web pages and submit the forms, allow methods on the server, that will
+with update or create database entries that represent the movie data entered.
+F14 All data regarding a given showing is stored in the solution database. Users will fill out var-
+ious forms on solution web pages and submit the forms, allow methods on the server,
+that will with update or create database entries that represent the showing data entered.
+On the forms the movie converted class is used, given that the movie dtos are used as in-
+puts.
+F15
+The deletion process occurs through a web page, with the user account to be deleted be-
+ing defined through a get variable in the url.
+When the deletion action is called, a method will run on the business server that calls the
+deletion action on the movies table, through the database entity manager, for the movie
+with the given input id.
+Only users with roles of Admin or Employee can access these functions and the pages that
+they are called from.
+F16
+The deletion process occurs through a web page, with the user account to be deleted be-
+ing defined through a get variable in the url.
