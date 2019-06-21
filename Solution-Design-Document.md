@@ -136,8 +136,7 @@ functionalities as suggested in the Functionalities section above.
 | F32 | Information for all of the solution reserved ticket is stored on the solution’s JavaDB database, for a simple select all query is sent to the server for the user table and all of reserved tickets are returned, to a web page.
 | F33 | Information regarding a given user booking will be taken from the various JavaDB tables, using entity classes and stateless javabean to execute the various database functions. These data will be sent from the method to a web page, where the user can view the information. Employees will be able to view all of the solution bookings, or individual user bookings on a separate page, with the specified booking that is to be access being defined by a get variable in a page url. |
 | F34 | All data regarding a given booking is stored in the solution database. Users will fill out various forms on solution web pages and submit the forms, allow methods on the server, that will with update or create database entries that represent the booking data entered.
-| F35 | The deletion process occurs through a web page, with the cinema to be deleted being de-
-fined through a get variable in the url. User of the employee of admin type (specified in the database) can perform this aciton. When the deletion action is called, a method will run on the business server that calls the deletion action on the cinemas table, for the cinema with the given input id. |
+| F35 | The deletion process occurs through a web page, with the cinema to be deleted being defined through a get variable in the url. User of the employee of admin type (specified in the database) can perform this aciton. When the deletion action is called, a method will run on the business server that calls the deletion action on the cinemas table, for the cinema with the given input id. |
 
 
 **2. Software Design**
@@ -159,3 +158,4 @@ The web tier, sends data for the solution to users and allows them to interface 
 The web server calls method on the web server to display various data and perform certain actions.
 
 _Basic Diagram of Structure:_
+![](https://imgur.com/a/hPNjSN6)
