@@ -103,3 +103,28 @@ functionalities as suggested in the Functionalities section above.
 | Functionality | Related Technology discussed in this subject |
 | ------------- | -------------------------------------------- |
 | F1 | User accounts will utilize the JDBC Realm to store log in details and a SQL database table will store personal information i.e. contact details about customers. |
+| F2 | User creation will occur through a web page.
+
+The page contains a number of custom validation, for fields such as email and phone.
+When a user account is created, it is added to the file realm and any contact information is
+stored in a JavaDB Database table, all user login details will stored in the file realm in en-
+crypted form. All of the fields will be validated using a number of different validation
+methods. |
+
+F3 Information for all of the solution users is stored on the solution’s JavaDB database, for a
+simple select all query is sent to the server for the user table and all of user are returned,
+to a web page.
+F4 Ajax will be used to submit a string to the server (from a form on the page), and the data
+from the input string be placed in a sql query, that will refine the database entries re-
+turned to the page.
+F5 All user information is stored on the JDBC database, so any modification of user attributes
+will occur through a web page form, with all the existing data being sent to the form, and
+all modified database being sent back to the database, through the entity manager.
+There is a get variable in the url that will defines the user id of the user that is to be modi-
+fied.
+F6
+The deletion process occurs through a web page, with the user account to be deleted be-
+ing defined through a get variable in the url.
+When the deletion action is called, a method will run on the business server that calls the
+deletion action on the user table, through the database entity manager, for the user with
+the given input id.
