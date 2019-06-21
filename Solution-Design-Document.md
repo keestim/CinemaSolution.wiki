@@ -118,8 +118,7 @@ functionalities as suggested in the Functionalities section above.
 | F14 | All data regarding a given showing is stored in the solution database. Users will fill out various forms on solution web pages and submit the forms, allow methods on the server, that will with update or create database entries that represent the showing data entered. On the forms the movie converted class is used, given that the movie dtos are used as inputs. |
 | F15 | The deletion process occurs through a web page, with the user account to be deleted being defined through a get variable in the url. When the deletion action is called, a method will run on the business server that calls the deletion action on the movies table, through the database entity manager, for the moviewith the given input id. Only users with roles of Admin or Employee can access these functions and the pages that they are called from. |
 | F16 | The deletion process occurs through a web page, with the user account to be deleted being defined through a get variable in the url. When the deletion action is called, a method will run on the business server that calls the
-deletion action on the showings table, through the database entity manager, for the showing with the given input id. Only users with roles of Admin or Employee can access these functions and the pages that
-they are called from. |
+deletion action on the showings table, through the database entity manager, for the showing with the given input id. Only users with roles of Admin or Employee can access these functions and the pages that they are called from. |
 | F17 | Information for all of the solution movies is stored on the solution’s JavaDB database, for a simple select all query is sent to the server for the user table and all of user are returned, to a web page. |
 | F18 | Information for all of the solution showings is stored on the solution’s JavaDB database, for a simple select all query is sent to the server for the user table and all of user are returned, to a web page. |
 | F19 | An ajax request will be sent to the web server, with a string in the request sent specifying the time frame in which they wish to view. A switch statement on the server will call a specific query on the database, through the entity manager. The EJB method will then return a list of DTOs returned, representing the database entries, which will then be displayed on the page. |
@@ -128,3 +127,26 @@ they are called from. |
 | F22 | Once a user account is successfully created, the javamail API is used to send the user an email notifying them of this action |
 | F23 | Once an order is confirmed, the javamail API is used to send the user an email notifying them of this action |
 | F24 | Customers are able to view their tickets online, through a web link. The tickets will be generated from data present in the database, which is accessed from stateless javabeans and entity classes that represent the database tables. |
+| F25 Users can change their personal information, using a form, which is prefilled with their current information. All of the fields will be validated using a number of different validation methods, matching the validation of the user creation page. |
+| F26 | Users can update their password, first they will need to enter in their current password,
+then their new password twice, to ensure this is what they want the password changed to. If all of the validation checks pass on the form, the JDBC Realm data will be updated to reflect the change, using a remote interface for the solution EJB, to perform this operation. |
+| F27 | Admins are able to access the update and delete methods through a set of web pages. The pages request the various users from the database, through a get variable in the url, which has the user’s id in it. When the user pressed the submit button, a remote methods is called on the EJB, through
+it’s remote interface, with the entity manager being utilized to perform the update or delete action on the database. |
+| F28 | Information regarding sessions and movies will be taken from the various JavaDB tables, using entity classes and stateless javabean to execute the various database functions. These data will be sent from the method to a web page, where the user can view the information |
+F29 Very similar to the booking process, a cinema staff member will select a session and enter
+the number and types of tickets. However the booking isn’t linked to a user entry, instead
+there is a separate booking name and booking phone number that is associated with the
+entry. The reservation booking process still uses the stateful EJB to hold the booking infor-
+mation throughout the process. |
+| F30 | All data regarding a given reserved booking is stored in the solution database. Users will fill out various forms on solution web pages and submit the forms, allow methods on the server, that will with update or create database entries that represent the reserved booking data entered. |
+| F31 | The deletion process occurs through a web page, with the reserved ticket to be deleted being defined through a get variable in the url. When the deletion action is called, a method will run on the business server that calls the deletion action on the cinemas table, for the reserved ticket with the given input id.
+| F32 | Information for all of the solution reserved ticket is stored on the solution’s JavaDB data-
+base, for a simple select all query is sent to the server for the user table and all of reserved
+tickets are returned, to a web page.
+F33 Information regarding a given user booking will be taken from the various JavaDB tables,
+using entity classes and stateless javabean to execute the various database functions.
+These data will be sent from the method to a web page, where the user can view the in-
+formation.
+Employees will be able to view all of the solution bookings, or individual user bookings on
+a separate page, with the specified booking that is to be access being defined by a get
+variable in a page url.
